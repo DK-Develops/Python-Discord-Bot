@@ -43,9 +43,7 @@ async def on_message(message):
         await message.delete()
         await message.channel.send(f"{message.author.mention} - Please don't use that word!")
     
-    if "nigga" in message.content.lower():
-        await message.delete()
-        await message.channel.send(f"{message.author.mention} - Don't say that it's racist and bad")
+   
 
     await bot.process_commands(message)
 
@@ -101,5 +99,6 @@ async def secret(ctx):
 async def secret_error(ctx, error):
     if isinstance(error, commands.MissingRole):
         await ctx.send("You do not have permission to do that!")
+
 
 bot.run(token, log_handler = handler, log_level = logging.DEBUG)
